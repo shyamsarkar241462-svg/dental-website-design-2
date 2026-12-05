@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-tint: #eff6ff;
+  --color-proof-dark: #0f172a;
+  --color-brand: #1d4ed8;
+  --color-brand-hover: #1e40af;
+  --color-verified: #059669;
+  --color-verified-ink: #065f46;
+  --color-verified-bg: #ecfdf5;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-card: 1rem;
+  --radius-btn: 0.75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+.shadow-proof {
+  box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+}
+
+@keyframes slider-wiggle {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateX(0);
+  }
+  30% {
+    transform: translate(-50%, -50%) translateX(-8px);
+  }
+  70% {
+    transform: translate(-50%, -50%) translateX(8px);
+  }
+}
+
+.animate-slider-hint {
+  animation: slider-wiggle 0.9s ease-in-out 1s 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slider-hint {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
